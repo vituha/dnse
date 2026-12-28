@@ -73,6 +73,13 @@
     <Compile Include="Collections\CollectionExtensions.cs" />
     <Compile Include="Collections\EnumerableUtil.cs" />
     <Compile Include="Collections\EnumerableExtensions.cs" />
+    <Compile Include="Collections\Joins\FullConditionalJoin.cs" />
+    <Compile Include="Collections\Joins\IConditionalJoin.cs" />
+    <Compile Include="Collections\Joins\InnerConditionalJoin.cs" />
+    <Compile Include="Collections\Joins\JoinEnumerableExtensions.cs" />
+    <Compile Include="Collections\Joins\JoinMatch.cs" />
+    <Compile Include="Collections\Joins\LeftConditionalJoin.cs" />
+    <Compile Include="Collections\Joins\RightConditionalJoin.cs" />
     <Compile Include="Collections\ListExtensions.cs" />
     <Compile Include="Collections\ReadOnlyListRange.cs" />
     <Compile Include="Collections\Specialized\BulkEditCollectionExtensions.cs" />

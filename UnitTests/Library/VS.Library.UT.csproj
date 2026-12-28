@@ -85,6 +85,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Cache\GetterCache.cs" />
+    <Compile Include="Collections\Joins\JoinEnumerableExtensionsTests.cs" />
     <Compile Include="Collections\JoinTests.cs" />
     <Compile Include="Collections\Specialized\BulkEditListTests.cs" />
     <Compile Include="Diagnostics\CodeSpy.cs" />
