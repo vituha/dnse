@@ -16,7 +16,7 @@ namespace VS.Library.Collections.Specialized
 
         public IEnumerator<T> GetEnumerator()
         {
-            for (int i = _start; i < _count; i++)
+            for (int i = _start; i < _start + _count; i++)
             {
                 yield return _buffer[i];
             }
@@ -89,7 +89,7 @@ namespace VS.Library.Collections.Specialized
         {
             var comparer = EqualityComparer<T>.Default;
             var hashCode = comparer.GetHashCode(item);
-            for (int i = _start; i < _count; i++)
+            for (int i = _start; i < _start + _count; i++)
             {
                 T currentItem = _buffer[i];
                 if (hashCode == comparer.GetHashCode(currentItem) && comparer.Equals(item, currentItem))
@@ -168,7 +168,7 @@ namespace VS.Library.Collections.Specialized
             {
                 Array.Copy(_buffer, _start, _buffer, _start - insertCount, moveCount);
             }
-            int insertPosition = ImportIndex(start);
+            int insertPosition = ImportIndex(start) - insertCount;
             foreach (T insertedItem in collectionSource)
             {
                 _buffer[insertPosition++] = insertedItem;
