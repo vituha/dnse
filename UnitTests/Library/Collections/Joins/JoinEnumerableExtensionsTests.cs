@@ -148,6 +148,41 @@ namespace VS.Library.UT.Collections.Joins
 			}
 		}
 
+		[Test]
+		public void Joins_ReadSourcesOnlyWhenEnumeratedAndOnlyOnce()
+		{
+			Func<CountingSequence, CountingSequence, IEnumerable<JoinMatch<string, string>>>[] joins =
+			{
+				(o, i) => o.InnerJoin(i).On(Key, Key),
+				(o, i) => o.LeftJoin(i).On(Key, Key),
+				(o, i) => o.RightJoin(i).On(Key, Key),
+				(o, i) => o.FullJoin(i).On(Key, Key),
+				(o, i) => o.CrossJoin(i)
+			};
+
+			foreach (var join in joins)
+			{
+				var outer = new CountingSequence(Outer);
+				var inner = new CountingSequence(Inner);
+
+				IEnumerable<JoinMatch<string, string>> matches = join(outer, inner);
+				(outer.Enumerations + inner.Enumerations).Should().Be(0);
+
+				matches.ToArray();
+				outer.Enumerations.Should().Be(1);
+				inner.Enumerations.Should().Be(1);
+			}
+		}
+
+		[Test]
+		public void NullKeys_MatchEachOther()
+		{
+			Func<string, string> noKey = s => null;
+
+			Format(new[] { "a1" }.InnerJoin(new[] { "b1" }).On(noKey, noKey))
+				.Should().Equal("a1/b1");
+		}
+
 		private static char Key(string value)
 		{
 			return value[0];
@@ -161,6 +196,29 @@ namespace VS.Library.UT.Collections.Joins
 		private static IEnumerable<JoinMatch<int, int>> Sorted(IEnumerable<JoinMatch<int, int>> matches)
 		{
 			return matches.OrderBy(m => m.Outer).ThenBy(m => m.Inner).ToArray();
+		}
+
+		private sealed class CountingSequence : IEnumerable<string>
+		{
+			private readonly IEnumerable<string> m_items;
+
+			public CountingSequence(IEnumerable<string> items)
+			{
+				m_items = items;
+			}
+
+			public int Enumerations { get; private set; }
+
+			public IEnumerator<string> GetEnumerator()
+			{
+				Enumerations++;
+				return m_items.GetEnumerator();
+			}
+
+			System.Collections.IEnumerator System.Collections.IEnumerable.GetEnumerator()
+			{
+				return GetEnumerator();
+			}
 		}
 	}
 }

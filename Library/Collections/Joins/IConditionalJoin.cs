@@ -11,13 +11,14 @@
     public interface IConditionalJoin<TOuter, TInner>
     {
         /// <summary>
-        /// Joins underlined sequences on their keys using specified key selectors and key comparer.
+        /// Joins underlying sequences on their keys using specified key selectors and key comparer.
         /// </summary>
         /// <typeparam name="T">Type of keys.</typeparam>
         /// <param name="outerKeySelector">Outer key selector.</param>
         /// <param name="innerKeySelector">Inner key selector.</param>
-        /// <param name="keyComparer">Comparer for keys.</param>
+        /// <param name="keyComparer">Comparer for keys; the default comparer when null.</param>
         /// <returns>Sequence of outer and inner element matches.</returns>
+        /// <remarks>Unlike Enumerable.Join, a null key matches another null key.</remarks>
         IEnumerable<JoinMatch<TOuter, TInner>> On<T>(Func<TOuter, T> outerKeySelector, Func<TInner, T> innerKeySelector, IEqualityComparer<T> keyComparer = null);
     }
 }

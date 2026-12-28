@@ -52,7 +52,7 @@ namespace VS.Library.Collections.Joins
         }
 
         /// <summary>
-        /// Creates left outer join (outer - all elements, inner - matching element or null) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
+        /// Creates left outer join (outer - all elements, inner - matching element or default) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
         /// NOTE: For performance reasons, it is recommended to have OUTER sequence bigger than inner.
         /// </summary>
         /// <typeparam name="TOuter">Type of outer sequence elements.</typeparam>
@@ -66,7 +66,7 @@ namespace VS.Library.Collections.Joins
         }
 
         /// <summary>
-        /// Creates right join (outer - matching element or null, inner - all) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
+        /// Creates right join (outer - matching element or default, inner - all) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
         /// NOTE: For performance reasons, it is recommended to have INNER sequence bigger than outer.
         /// </summary>
         /// <typeparam name="TOuter">Type of outer sequence elements.</typeparam>
@@ -80,9 +80,10 @@ namespace VS.Library.Collections.Joins
         }
 
         /// <summary>
-        /// Creates full join (outer - matching element or null, inner - matching element or null) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
+        /// Creates full join (outer - matching element or default, inner - matching element or default) of two sequences. Use methods of <see cref="IConditionalJoin{TOuter,TInner}"/> to specify join conditions.
         /// NOTE: For performance reasons, it is recommended to have OUTER sequence bigger than inner.
         /// </summary>
+        /// <remarks>Unmatched inner elements come last, grouped by key.</remarks>
         /// <typeparam name="TOuter">Type of outer sequence elements.</typeparam>
         /// <typeparam name="TInner">Type of inner sequence elements.</typeparam>
         /// <param name="outer">Outer sequence.</param>

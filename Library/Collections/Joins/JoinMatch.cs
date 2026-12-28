@@ -3,6 +3,7 @@
     /// <summary>
     /// Represents a pair of matching elements from two sequences being joined.
     /// </summary>
+    /// <remarks>A side with no match holds the default value of its type. Use nullable or reference types to tell that apart from a real value.</remarks>
     /// <typeparam name="TOuter">Type of outer sequence elements.</typeparam>
     /// <typeparam name="TInner">Type of inner sequence elements.</typeparam>
     public struct JoinMatch<TOuter, TInner>
