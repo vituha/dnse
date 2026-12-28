@@ -24,6 +24,101 @@ namespace VS.Library.UT.Collections.Specialized
         }
 
         [Test]
+        public void EnumerationAndSearch_SeeEveryAddedItem()
+        {
+            var expected = new List<int>();
+            var list = new BulkEditList<int>();
+
+            for (int i = 0; i < 100; i++)
+            {
+                list.Add(i);
+                expected.Add(i);
+                AssertSameContent(expected, list);
+            }
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(5)]
+        [TestCase(6)]
+        public void Insert_KeepsExistingItems(int index)
+        {
+            var expected = new List<int>();
+            var list = new BulkEditList<int>();
+            for (int i = 0; i < 6; i++)
+            {
+                list.Add(i);
+                expected.Add(i);
+            }
+
+            list.Insert(index, 99);
+            expected.Insert(index, 99);
+
+            AssertSameContent(expected, list);
+        }
+
+        [Test]
+        public void RandomOperations_MatchList()
+        {
+            var rnd = new Random(12345);
+            var expected = new List<int>();
+            var list = new BulkEditList<int>();
+            int next = 0;
+
+            for (int step = 0; step < 2000; step++)
+            {
+                int index = rnd.Next(expected.Count + 1);
+                switch (expected.Count > 300 ? 3 : rnd.Next(4))
+                {
+                    case 0:
+                        list.Add(next);
+                        expected.Add(next);
+                        next++;
+                        break;
+                    case 1:
+                        list.Insert(index, next);
+                        expected.Insert(index, next);
+                        next++;
+                        break;
+                    case 2:
+                        int[] items = Enumerable.Range(next, rnd.Next(1, 20)).ToArray();
+                        list.InsertRange(index, items);
+                        expected.InsertRange(index, items);
+                        next += items.Length;
+                        break;
+                    case 3:
+                        int count = rnd.Next(expected.Count - index + 1);
+                        list.RemoveRange(index, count);
+                        expected.RemoveRange(index, count);
+                        break;
+                }
+
+                AssertSameContent(expected, list);
+            }
+        }
+
+        private static void AssertSameContent(List<int> expected, BulkEditList<int> actual)
+        {
+            var enumerated = new List<int>();
+            foreach (int item in actual)
+            {
+                enumerated.Add(item);
+            }
+
+            CollectionAssert.AreEqual(expected, enumerated);
+            CollectionAssert.AreEqual(expected, Enumerable.Range(0, actual.Count).Select(i => actual[i]));
+            foreach (int i in new[] { 0, expected.Count / 2, expected.Count - 1 })
+            {
+                if (i >= 0 && i < expected.Count)
+                {
+                    Assert.AreEqual(i, actual.IndexOf(expected[i]));
+                }
+            }
+        }
+
+        [Test]
         public void MassAddTest_BulkList()
         {
             var list = new BulkEditList<int>();
